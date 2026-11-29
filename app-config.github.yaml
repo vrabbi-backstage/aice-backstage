@@ -1,15 +1,26 @@
-# GitHub mode (default for the demo): every vrabbi-backstage/aice-* repository with a
-# catalog-info.yaml is discovered - services, the template repo and the AI
-# resources repo. Services scaffolded live are registered by the template.
+# GitHub mode: register each demo repo's catalog-info.yaml as a URL location.
+# (Explicit locations instead of org discovery - no GraphQL scans, far fewer API calls.)
+# Services scaffolded live register themselves through the template's catalog:register step.
 catalog:
-  providers:
-    github:
-      aiceRepos:
-        organization: vrabbi-backstage
-        catalogPath: /catalog-info.yaml
-        filters:
-          branch: main
-          repository: '^aice-(templates|ai-resources|orders-service|inventory-service|payments-service|notifications-service)$'
-        schedule:
-          frequency: { minutes: 1 }
-          timeout: { minutes: 3 }
+  locations:
+    # arrays replace the base config, so the platform entities are listed again here
+    - type: file
+      target: ../../catalog/all.yaml
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-templates/blob/main/catalog-info.yaml
+      rules:
+        - allow: [Location, Template]
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-ai-resources/blob/main/catalog-info.yaml
+      rules:
+        - allow: [Location, AiResource]
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-orders-service/blob/main/catalog-info.yaml
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-inventory-service/blob/main/catalog-info.yaml
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-payments-service/blob/main/catalog-info.yaml
+    - type: url
+      target: https://github.com/vrabbi-backstage/aice-notifications-service/blob/main/catalog-info.yaml
+  # Re-read locations every 3 minutes instead of the default ~100-150s
+  processingInterval: { minutes: 3 }
