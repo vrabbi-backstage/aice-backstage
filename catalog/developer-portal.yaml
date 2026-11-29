@@ -6,7 +6,7 @@ metadata:
   title: ShopFlow Developer Portal
   description: Backstage - the context engine for humans and AI agents
   annotations:
-    github.com/project-slug: vrabbi/aice-backstage
+    github.com/project-slug: vrabbi-backstage/aice-backstage
   tags: [backstage, typescript, platform]
 spec:
   type: website

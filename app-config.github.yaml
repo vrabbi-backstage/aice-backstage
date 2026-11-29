@@ -1,11 +1,11 @@
-# GitHub mode (default for the demo): every vrabbi/aice-* repository with a
+# GitHub mode (default for the demo): every vrabbi-backstage/aice-* repository with a
 # catalog-info.yaml is discovered - services, the template repo and the AI
 # resources repo. Services scaffolded live are registered by the template.
 catalog:
   providers:
     github:
       aiceRepos:
-        organization: vrabbi
+        organization: vrabbi-backstage
         catalogPath: /catalog-info.yaml
         filters:
           branch: main

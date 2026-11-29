@@ -1,7 +1,7 @@
 # Platform-level entities that don't live in a service repository:
 # organization, domain/systems, and a few catalog-only consumers that make
 # the blast-radius demo realistic. Service repos register themselves via
-# GitHub discovery (vrabbi/aice-*).
+# GitHub discovery (vrabbi-backstage/aice-*).
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Location

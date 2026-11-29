@@ -22,7 +22,7 @@ export function registerServiceContextAction({ actionsRegistry, graph }: ActionD
     description: `Returns the full, app-centric context for a software component in one call:
 ownership and contacts, system, the APIs it provides (with consumers) and consumes (with providers and operations),
 infrastructure it depends on (e.g. AWS Lambda functions, EKS clusters, queues), who depends on it, its runtime, and docs links.
-Identify the component either by entityRef (e.g. "component:default/orders-service") or by GitHub repoSlug (e.g. "vrabbi/aice-orders-service").
+Identify the component either by entityRef (e.g. "component:default/orders-service") or by GitHub repoSlug (e.g. "vrabbi-backstage/aice-orders-service").
 Call this before writing code in a repository so you work from the real architecture instead of assumptions.`,
     attributes: { readOnly: true, idempotent: true, destructive: false },
     schema: {

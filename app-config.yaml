@@ -113,7 +113,7 @@ catalog:
     - type: file
       target: ../../catalog/all.yaml
   # Service repos, templates and AI resources are added by a mode file:
-  #   app-config.github.yaml  - discover vrabbi/aice-* repos on GitHub (the live demo)
+  #   app-config.github.yaml  - discover vrabbi-backstage/aice-* repos on GitHub (the live demo)
   #   app-config.offline.yaml - read sibling folders from disk (rehearsal / no network)
 
 kubernetes:

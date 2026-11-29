@@ -1,7 +1,7 @@
 # aice-backstage: the AI context engine
 
 Backstage 1.57 (New Frontend System) for the talk "Your Platform Is Already an AI Context Engine".
-Part of the demo set in [vrabbi/aice-setup](https://github.com/vrabbi/aice-setup). Start there.
+Part of the demo set in [vrabbi-backstage/aice-setup](https://github.com/vrabbi-backstage/aice-setup). Start there.
 
 ## What's in it
 
