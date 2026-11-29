@@ -93,7 +93,7 @@ auth:
   # Optional: let MCP clients sign in as the developer (OAuth via Client ID Metadata Documents)
   # instead of the static harness token. See docs/mcp-auth.md.
   clientIdMetadataDocuments:
-    enabled: false
+    enabled: true
 
 scaffolder:
   defaultAuthor:
