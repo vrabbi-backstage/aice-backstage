@@ -12,6 +12,36 @@ import {
 } from '@roadiehq/catalog-backend-module-aws';
 
 /**
+ * The upstream base template renders every relationship tag as a list, but
+ * `spec.system` must be a string on a Resource. This block override renders
+ * `system` as a scalar and keeps dependsOn / dependencyOf as lists.
+ */
+const RELATIONSHIPS_BLOCK = `
+{% block relationships %}
+  {% set rel = tags | relationships_from_tags %}
+  {% if rel.system %}
+  system: "{{ rel.system[0] | sanitize_name_as_ref }}"
+  {% endif %}
+  {% for relationType in ['dependsOn', 'dependencyOf'] %}
+  {% if rel[relationType] %}
+  {{ relationType }}:
+    {% for r in rel[relationType] %}
+    - "{{ r | sanitize_name_as_ref }}"
+    {% endfor %}
+  {% endif %}
+  {% endfor %}
+{% endblock %}
+`;
+
+function withScalarSystem<T extends new (...args: any[]) => any>(Base: T): T {
+  return class extends Base {
+    getDefaultTemplate() {
+      return `${super.getDefaultTemplate()}\n${RELATIONSHIPS_BLOCK}`;
+    }
+  };
+}
+
+/**
  * Ingests AWS resources into the catalog as Resource entities.
  *
  * Ownership and graph edges come straight from the IaC tags on each AWS
@@ -46,7 +76,7 @@ export const catalogModuleAwsResources = createBackendModule({
           AWSECRRepositoryEntityProvider,
           AWSSQSEntityProvider,
           AWSDynamoDbTableProvider,
-        ];
+        ].map(p => withScalarSystem(p as any));
         for (const account of accounts) {
           for (const Provider of providers) {
             catalog.addEntityProvider(
