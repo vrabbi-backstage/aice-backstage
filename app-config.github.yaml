@@ -1,0 +1,15 @@
+# GitHub mode (default for the demo): every vrabbi/aice-* repository with a
+# catalog-info.yaml is discovered - services, the template repo and the AI
+# resources repo. Services scaffolded live are registered by the template.
+catalog:
+  providers:
+    github:
+      aiceRepos:
+        organization: vrabbi
+        catalogPath: /catalog-info.yaml
+        filters:
+          branch: main
+          repository: '^aice-(templates|ai-resources|orders-service|inventory-service|payments-service|notifications-service)$'
+        schedule:
+          frequency: { minutes: 1 }
+          timeout: { minutes: 3 }

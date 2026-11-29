@@ -1,0 +1,35 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: developer-portal
+  title: ShopFlow Developer Portal
+  description: Backstage - the context engine for humans and AI agents
+  annotations:
+    github.com/project-slug: vrabbi/aice-backstage
+  tags: [backstage, typescript, platform]
+spec:
+  type: website
+  lifecycle: production
+  owner: platform-team
+  system: developer-platform
+  providesApis: [backstage-mcp]
+---
+# The MCP server itself is a first-class catalog entity (API kind, type mcp-server).
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: backstage-mcp
+  title: Backstage MCP (app-centric context)
+  description: >-
+    One MCP server for catalog, APIs, ownership, templates, AI resources, AWS infrastructure and
+    runtime signals. Exposed by @backstage/plugin-mcp-actions-backend.
+  tags: [mcp, ai]
+spec:
+  type: mcp-server
+  lifecycle: production
+  owner: platform-team
+  system: ai-tooling
+  remotes:
+    - type: streamable-http
+      url: http://localhost:7007/api/mcp-actions/v1

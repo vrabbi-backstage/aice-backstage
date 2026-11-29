@@ -1,0 +1,45 @@
+# Consumers that have no repo in this demo but are real dependents in the
+# graph. They make blast radius tangible: change inventory-api and three teams
+# hear about it.
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: storefront-web
+  title: Storefront Web
+  description: Customer-facing web storefront (Next.js on CloudFront)
+  tags: [typescript, nextjs, web]
+spec:
+  type: website
+  lifecycle: production
+  owner: team-web
+  system: shopflow
+  consumesApis: [orders-api, inventory-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: mobile-app
+  title: ShopFlow Mobile App
+  description: iOS and Android shopping app
+  tags: [mobile, react-native]
+spec:
+  type: mobile-app
+  lifecycle: production
+  owner: team-web
+  system: shopflow
+  consumesApis: [orders-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: analytics-pipeline
+  title: Analytics Pipeline
+  description: Nightly stock and sales aggregation into the data lake
+  tags: [python, glue, data]
+spec:
+  type: data-pipeline
+  lifecycle: production
+  owner: team-data
+  system: shopflow
+  consumesApis: [inventory-api]

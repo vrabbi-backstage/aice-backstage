@@ -1,0 +1,160 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: shopflow
+  title: ShopFlow Engineering
+spec:
+  type: organization
+  profile:
+    displayName: ShopFlow Engineering
+  children: [platform-team, team-orders, team-inventory, team-payments, team-comms, team-web, team-data]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-team
+  annotations:
+    aice.io/slack-channel: '#platform-eng'
+spec:
+  type: team
+  profile:
+    displayName: Platform Engineering
+    email: platform@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-orders
+  annotations:
+    aice.io/slack-channel: '#team-orders'
+spec:
+  type: team
+  profile:
+    displayName: Orders Team
+    email: orders@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-inventory
+  annotations:
+    aice.io/slack-channel: '#team-inventory'
+spec:
+  type: team
+  profile:
+    displayName: Inventory Team
+    email: inventory@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-payments
+  annotations:
+    aice.io/slack-channel: '#team-payments'
+spec:
+  type: team
+  profile:
+    displayName: Payments Team
+    email: payments@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-comms
+  annotations:
+    aice.io/slack-channel: '#customer-comms'
+spec:
+  type: team
+  profile:
+    displayName: Customer Communications Team
+    email: comms@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-web
+  annotations:
+    aice.io/slack-channel: '#storefront'
+spec:
+  type: team
+  profile:
+    displayName: Storefront Team
+    email: web@shopflow.example
+  parent: shopflow
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-data
+  annotations:
+    aice.io/slack-channel: '#data-eng'
+spec:
+  type: team
+  profile:
+    displayName: Data Engineering
+    email: data@shopflow.example
+  parent: shopflow
+  children: []
+---
+# The demo presenter. GitHub sign-in resolves to this user by username.
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: vrabbi
+spec:
+  profile:
+    displayName: Scott Rosenberg
+    email: scott@terasky.com
+  memberOf: [platform-team, team-orders]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: dana.levi
+spec:
+  profile:
+    displayName: Dana Levi
+    email: dana@shopflow.example
+  memberOf: [team-inventory]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: omer.katz
+spec:
+  profile:
+    displayName: Omer Katz
+    email: omer@shopflow.example
+  memberOf: [team-payments]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: maya.cohen
+spec:
+  profile:
+    displayName: Maya Cohen
+    email: maya@shopflow.example
+  memberOf: [team-comms]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: noa.ben-david
+spec:
+  profile:
+    displayName: Noa Ben-David
+    email: noa@shopflow.example
+  memberOf: [team-web]

@@ -1,0 +1,22 @@
+# Offline mode: read the demo repos from sibling folders next to aice-backstage.
+# Useful for rehearsals, flaky conference Wi-Fi, or developing the plugin.
+# Paths are relative to packages/backend.
+catalog:
+  locations:
+    # (arrays replace, so the platform entities are listed again here)
+    - type: file
+      target: ../../catalog/all.yaml
+    - type: file
+      target: ../../../aice-templates/catalog-info.yaml
+    - type: file
+      target: ../../../aice-ai-resources/catalog-info.yaml
+    - type: file
+      target: ../../../aice-orders-service/catalog-info.yaml
+    - type: file
+      target: ../../../aice-inventory-service/catalog-info.yaml
+    - type: file
+      target: ../../../aice-payments-service/catalog-info.yaml
+    - type: file
+      target: ../../../aice-notifications-service/catalog-info.yaml
+auth:
+  environment: development

@@ -1,0 +1,37 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: commerce
+  title: Commerce
+  description: Everything involved in taking and fulfilling a customer order
+spec:
+  owner: shopflow
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: shopflow
+  title: ShopFlow
+  description: The ShopFlow e-commerce platform - orders, inventory, payments and customer notifications
+spec:
+  owner: shopflow
+  domain: commerce
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: developer-platform
+  title: Developer Platform
+  description: The internal developer platform - portal, golden paths, CI, AWS landing zone
+spec:
+  owner: platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: ai-tooling
+  title: AI Tooling
+  description: Skills, rules and hooks for AI coding agents, governed in the catalog
+spec:
+  owner: platform-team
